@@ -172,6 +172,211 @@ const DEFAULT_TRAINING = {
   Domingo: false,
 };
 
+const STYLES = `
+  .fm-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 24px 16px 56px;
+  }
+  .fm-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .fm-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  }
+  .fm-hero h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .fm-hero p {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+  }
+  .fm-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .fm-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #ffffff;
+    color: #0f172a;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .fm-btn:hover { transform: translateY(-1px); }
+  .fm-btn-ghost {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+  .fm-btn-primary {
+    background: #0f766e;
+    color: #fff;
+  }
+  .fm-btn-soft {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 5px 9px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .fm-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .fm-section-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .fm-days-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fm-day-pill {
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+  }
+  .fm-day-pill.is-training {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+  .fm-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 14px;
+  }
+  .fm-day-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    background: #fcfdff;
+  }
+  .fm-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fm-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .fm-badge-train { background: #dbeafe; color: #1d4ed8; }
+  .fm-badge-rest { background: #f1f5f9; color: #475569; }
+  .fm-meal-box {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    border-left: 4px solid #94a3b8;
+    background: #f8fafc;
+  }
+  .fm-meal-desayuno { border-left-color: #f59e0b; background: #fffbeb; }
+  .fm-meal-comida { border-left-color: #10b981; background: #ecfdf5; }
+  .fm-meal-merienda { border-left-color: #8b5cf6; background: #f5f3ff; }
+  .fm-meal-cena { border-left-color: #0ea5e9; background: #f0f9ff; }
+  .fm-select, .fm-input, .fm-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #fff;
+    color: #0f172a;
+  }
+  .fm-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+  }
+  @media (max-width: 860px) {
+    .fm-split { grid-template-columns: 1fr; }
+  }
+  .fm-form {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .fm-form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fm-recipe-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .fm-macros {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 3px;
+  }
+  .fm-shop-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .fm-shop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+  }
+  .fm-checked {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+`;
+
 function readStorage(key, fallback) {
   try {
     const raw = window.localStorage.getItem(key);
@@ -289,6 +494,7 @@ export default function FitMenuApp() {
 
   const [regenOffset, setRegenOffset] = useState(1);
   const [openRecipeId, setOpenRecipeId] = useState(null);
+  const [copiedMsg, setCopiedMsg] = useState("");
   const [newRecipe, setNewRecipe] = useState({
     name: "",
     mealType: "merienda",
@@ -446,234 +652,194 @@ export default function FitMenuApp() {
     reader.readAsText(file);
   };
 
+  const handleCopyShopping = async () => {
+    const text = shoppingList
+      .map(([item, count]) => `- ${item}${count > 1 ? ` (x${count})` : ""}`)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedMsg("Lista copiada");
+      setTimeout(() => setCopiedMsg(""), 1800);
+    } catch {
+      setCopiedMsg("No se pudo copiar");
+    }
+  };
+
   return (
-    <div style={{ maxWidth: 1080, margin: "0 auto", padding: 24, fontFamily: "system-ui, sans-serif" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-        <div>
-          <h1 style={{ margin: 0 }}>FitMenu & Compra</h1>
-          <p style={{ margin: "4px 0 0", color: "#555" }}>
-            Desayuno, comida, merienda y cena · Selector manual · Pasos de preparación · localStorage
-          </p>
-        </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <button onClick={handleRegenerateWeek}>Regenerar semana</button>
-          <button onClick={handleExportBackup}>Exportar backup JSON</button>
-          <label style={{ cursor: "pointer", border: "1px solid #ccc", padding: "4px 8px" }}>
-            Importar JSON
-            <input type="file" accept="application/json" onChange={handleImportBackup} hidden />
-          </label>
-        </div>
-      </header>
+    <div className="fm-page">
+      <style>{STYLES}</style>
+      <div className="fm-wrap">
+        <header className="fm-hero">
+          <div>
+            <h1>FitMenu & Compra</h1>
+            <p>
+              Desayuno, comida, merienda y cena · Selector manual · Pasos · localStorage
+            </p>
+          </div>
+          <div className="fm-actions">
+            <button className="fm-btn" onClick={handleRegenerateWeek}>
+              Regenerar semana
+            </button>
+            <button className="fm-btn fm-btn-ghost" onClick={handleExportBackup}>
+              Exportar backup JSON
+            </button>
+            <label className="fm-btn fm-btn-ghost" style={{ cursor: "pointer" }}>
+              Importar JSON
+              <input type="file" accept="application/json" onChange={handleImportBackup} hidden />
+            </label>
+          </div>
+        </header>
 
-      <section style={{ marginTop: 20 }}>
-        <h2>Días de entreno (objetivo diario)</h2>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {DAYS.map((day) => {
-            const active = Boolean(trainingDays[day]);
-            return (
-              <button
-                key={day}
-                onClick={() =>
-                  setTrainingDays((prev) => {
-                    const nextActive = !prev[day];
-                    setMenu((m) => ({
-                      ...m,
-                      [day]: { ...m[day], training: nextActive },
-                    }));
-                    return { ...prev, [day]: nextActive };
-                  })
-                }
-                style={{
-                  padding: "6px 10px",
-                  fontWeight: active ? 700 : 400,
-                  border: active ? "2px solid #111" : "1px solid #bbb",
-                }}
-              >
-                {day}: {active ? `Entreno (~${goalProfile.trainingKcal} kcal)` : `Descanso (~${goalProfile.restKcal} kcal)`}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Menú semanal</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 12 }}>
-          {DAYS.map((day) => {
-            const slot = menu[day] || {};
-            const totalKcal = MEAL_TYPES.reduce(
-              (acc, meal) => acc + (recipeMap[slot[meal]]?.kcal || 0),
-              0
-            );
-            return (
-              <div key={day} style={{ border: "1px solid #ddd", borderRadius: 8, padding: 12 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <strong>{day}</strong>
-                  <span style={{ fontSize: 12, color: "#555" }}>
-                    {slot.training ? "💪 Entreno" : "🧘 Descanso"} · {totalKcal} kcal
-                  </span>
-                </div>
-                {MEAL_TYPES.map((meal) => {
-                  const options = recipes.filter((r) => r.mealType === meal);
-                  const selectedRecipe = recipeMap[slot[meal]];
-                  return (
-                    <div key={meal} style={{ marginTop: 8 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <label style={{ fontSize: 12, color: "#555" }}>{MEAL_LABELS[meal]}</label>
-                        {options.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => handleQuickAlternative(day, meal)}
-                            style={{ fontSize: 11, padding: "1px 6px" }}
-                          >
-                            Cambiar
-                          </button>
-                        )}
-                      </div>
-                      <select
-                        value={slot[meal] || ""}
-                        onChange={(e) => handleSwapMeal(day, meal, e.target.value)}
-                        style={{ width: "100%", marginTop: 2 }}
-                      >
-                        {options.map((r) => (
-                          <option key={r.id} value={r.id}>
-                            {r.name} ({r.kcal} kcal)
-                          </option>
-                        ))}
-                      </select>
-                      {selectedRecipe?.steps && (
-                        <details style={{ marginTop: 4, fontSize: 12, color: "#444" }}>
-                          <summary style={{ cursor: "pointer" }}>Ver pasos</summary>
-                          <div style={{ whiteSpace: "pre-line", marginTop: 4 }}>
-                            {selectedRecipe.steps}
-                          </div>
-                        </details>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 28, display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 20 }}>
-        <div>
-          <h2>Recetario, pasos y exportación</h2>
-          <form onSubmit={handleAddRecipe} style={{ display: "grid", gap: 8, marginBottom: 16 }}>
-            <input
-              placeholder="Nombre de la receta"
-              value={newRecipe.name}
-              onChange={(e) => setNewRecipe({ ...newRecipe, name: e.target.value })}
-            />
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <select
-                value={newRecipe.mealType}
-                onChange={(e) => setNewRecipe({ ...newRecipe, mealType: e.target.value })}
-              >
-                {MEAL_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {MEAL_LABELS[type]}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                placeholder="Kcal"
-                value={newRecipe.kcal}
-                onChange={(e) => setNewRecipe({ ...newRecipe, kcal: e.target.value })}
-              />
-              <input
-                type="number"
-                placeholder="Proteína g"
-                value={newRecipe.protein}
-                onChange={(e) => setNewRecipe({ ...newRecipe, protein: e.target.value })}
-              />
-            </div>
-            <textarea
-              rows={3}
-              placeholder="Ingredientes (uno por línea)"
-              value={newRecipe.ingredientsText}
-              onChange={(e) => setNewRecipe({ ...newRecipe, ingredientsText: e.target.value })}
-            />
-            <textarea
-              rows={3}
-              placeholder="Pasos de preparación (uno por línea)"
-              value={newRecipe.steps}
-              onChange={(e) => setNewRecipe({ ...newRecipe, steps: e.target.value })}
-            />
-            <button type="submit">Guardar receta</button>
-          </form>
-
-          {recipes.map((recipe) => {
-            const isOpen = openRecipeId === recipe.id;
-            return (
-              <div
-                key={recipe.id}
-                style={{ border: "1px solid #e5e5e5", borderRadius: 8, padding: 12, marginBottom: 10 }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                  <div>
-                    <strong>{recipe.name}</strong> ·{" "}
-                    <span style={{ color: "#666" }}>{MEAL_LABELS[recipe.mealType] || recipe.mealType}</span>
-                    <div style={{ fontSize: 13, color: "#444" }}>
-                      {recipe.kcal} kcal · {recipe.protein}g P · {recipe.carbs}g HC · {recipe.fat}g G
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    <button onClick={() => setOpenRecipeId(isOpen ? null : recipe.id)}>
-                      {isOpen ? "Ocultar pasos" : "Pasos"}
-                    </button>
-                    <button onClick={() => handleExportRecipeMd(recipe)}>Exportar receta (.md)</button>
-                    <button onClick={() => handleExportRecipeJson(recipe)}>JSON</button>
-                  </div>
-                </div>
-
-                {isOpen && (
-                  <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #eee" }}>
-                    <div style={{ fontSize: 12, color: "#555", marginBottom: 4 }}>
-                      Ingredientes: {(recipe.ingredients || []).join(", ") || "—"}
-                    </div>
-                    <label style={{ fontSize: 12, color: "#555", display: "block", marginBottom: 4 }}>
-                      Pasos de preparación (editable)
-                    </label>
-                    <textarea
-                      rows={4}
-                      style={{ width: "100%" }}
-                      value={recipe.steps || ""}
-                      onChange={(e) => handleUpdateRecipeSteps(recipe.id, e.target.value)}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        <div>
-          <h2>Lista de la compra</h2>
-          <ul style={{ listStyle: "none", padding: 0 }}>
-            {shoppingList.map(([item, count]) => {
-              const checked = Boolean(checkedItems[item]);
+        <section className="fm-card">
+          <h2 className="fm-section-title">Días de entreno (objetivo diario)</h2>
+          <div className="fm-days-row">
+            {DAYS.map((day) => {
+              const active = Boolean(trainingDays[day]);
               return (
-                <li key={item} style={{ marginBottom: 6 }}>
-                  <label style={{ textDecoration: checked ? "line-through" : "none", cursor: "pointer" }}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() =>
-                        setCheckedItems((prev) => ({ ...prev, [item]: !prev[item] }))
-                      }
-                    />{" "}
-                    {item} {count > 1 ? `(x${count})` : ""}
-                  </label>
-                </li>
+                <button
+                  key={day}
+                  className={`fm-day-pill ${active ? "is-training" : ""}`}
+                  onClick={() =>
+                    setTrainingDays((prev) => {
+                      const nextActive = !prev[day];
+                      setMenu((m) => ({
+                        ...m,
+                        [day]: { ...m[day], training: nextActive },
+                      }));
+                      return { ...prev, [day]: nextActive };
+                    })
+                  }
+                >
+                  {day} · {active ? `Entreno (~${goalProfile.trainingKcal} kcal)` : `Descanso (~${goalProfile.restKcal} kcal)`}
+                </button>
               );
             })}
-          </ul>
-        </div>
-      </section>
-    </div>
-  );
-}
+          </div>
+        </section>
+
+        <section className="fm-card">
+          <h2 className="fm-section-title">Menú semanal</h2>
+          <div className="fm-menu-grid">
+            {DAYS.map((day) => {
+              const slot = menu[day] || {};
+              const totalKcal = MEAL_TYPES.reduce(
+                (acc, meal) => acc + (recipeMap[slot[meal]]?.kcal || 0),
+                0
+              );
+              return (
+                <div key={day} className="fm-day-card">
+                  <div className="fm-day-head">
+                    <strong>{day}</strong>
+                    <span className={`fm-badge ${slot.training ? "fm-badge-train" : "fm-badge-rest"}`}>
+                      {slot.training ? "Entreno" : "Descanso"} · {totalKcal} kcal
+                    </span>
+                  </div>
+                  {MEAL_TYPES.map((meal) => {
+                    const options = recipes.filter((r) => r.mealType === meal);
+                    const selectedRecipe = recipeMap[slot[meal]];
+                    return (
+                      <div key={meal} className={`fm-meal-box fm-meal-${meal}`}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+                          <span style={{ fontSize: 12, fontWeight: 700 }}>{MEAL_LABELS[meal]}</span>
+                          {options.length > 1 && (
+                            <button
+                              type="button"
+                              className="fm-btn-soft"
+                              onClick={() => handleQuickAlternative(day, meal)}
+                            >
+                              Cambiar
+                            </button>
+                          )}
+                        </div>
+                        <select
+                          className="fm-select"
+                          value={slot[meal] || ""}
+                          onChange={(e) => handleSwapMeal(day, meal, e.target.value)}
+                        >
+                          {options.map((r) => (
+                            <option key={r.id} value={r.id}>
+                              {r.name} ({r.kcal} kcal)
+                            </option>
+                          ))}
+                        </select>
+                        {selectedRecipe?.steps && (
+                          <details style={{ marginTop: 6, fontSize: 12, color: "#334155" }}>
+                            <summary style={{ cursor: "pointer", fontWeight: 600 }}>Ver pasos</summary>
+                            <div style={{ whiteSpace: "pre-line", marginTop: 4 }}>
+                              {selectedRecipe.steps}
+                            </div>
+                          </details>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="fm-split">
+          <section className="fm-card" style={{ marginTop: 0 }}>
+            <h2 className="fm-section-title">Recetario, pasos y exportación</h2>
+            <form onSubmit={handleAddRecipe} className="fm-form">
+              <input
+                className="fm-input"
+                placeholder="Nombre de la receta"
+                value={newRecipe.name}
+                onChange={(e) => setNewRecipe({ ...newRecipe, name: e.target.value })}
+              />
+              <div className="fm-form-row">
+                <select
+                  className="fm-select"
+                  value={newRecipe.mealType}
+                  onChange={(e) => setNewRecipe({ ...newRecipe, mealType: e.target.value })}
+                >
+                  {MEAL_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {MEAL_LABELS[type]}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  className="fm-input"
+                  type="number"
+                  placeholder="Kcal"
+                  value={newRecipe.kcal}
+                  onChange={(e) => setNewRecipe({ ...newRecipe, kcal: e.target.value })}
+                />
+                <input
+                  className="fm-input"
+                  type="number"
+                  placeholder="Proteína g"
+                  value={newRecipe.protein}
+                  onChange={(e) => setNewRecipe({ ...newRecipe, protein: e.target.value })}
+                />
+              </div>
+              <textarea
+                className="fm-textarea"
+                rows={3}
+                placeholder="Ingredientes (uno por línea)"
+                value={newRecipe.ingredientsText}
+                onChange={(e) => setNewRecipe({ ...newRecipe, ingredientsText: e.target.value })}
+              />
+              <textarea
+                className="fm-textarea"
+                rows={3}
+                placeholder="Pasos de preparación (uno por línea)"
+                value={newRecipe.steps}
+                onChange={(e) => setNewRecipe({ ...newRecipe, steps: e.target.value })}
+              />
+              <button type="submit" className="fm-btn fm-btn-primary">
+                Guardar receta
+              </button>
+            </form>
+
+            {recipes.map((recipe) => {
+              const isOpen = openRecipeId === recipe.id;
+              return (
+                <div key={recipe.id} className="fm-recipe-card">
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                    <div>
+                      <strong>{recipe.name}</strong>{" "}
+                      <span className="
