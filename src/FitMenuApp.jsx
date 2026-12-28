@@ -180,10 +180,7 @@ const STYLES = `
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     padding: 24px 16px 56px;
   }
-  .fm-wrap {
-    max-width: 1140px;
-    margin: 0 auto;
-  }
+  .fm-wrap { max-width: 1140px; margin: 0 auto; }
   .fm-hero {
     background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
     color: #fff;
@@ -195,22 +192,9 @@ const STYLES = `
     flex-wrap: wrap;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
   }
-  .fm-hero h1 {
-    margin: 0;
-    font-size: 28px;
-    letter-spacing: -0.02em;
-  }
-  .fm-hero p {
-    margin: 6px 0 0;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 14px;
-  }
-  .fm-actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
+  .fm-hero h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  .fm-hero p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.88); font-size: 14px; }
+  .fm-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .fm-btn {
     border: none;
     border-radius: 10px;
@@ -220,24 +204,22 @@ const STYLES = `
     cursor: pointer;
     background: #ffffff;
     color: #0f172a;
-    transition: transform 0.12s ease, opacity 0.12s ease;
   }
-  .fm-btn:hover { transform: translateY(-1px); }
   .fm-btn-ghost {
     background: rgba(255, 255, 255, 0.16);
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.32);
   }
-  .fm-btn-primary {
-    background: #0f766e;
-    color: #fff;
-  }
+  .fm-btn-primary { background: #0f766e; color: #fff; }
   .fm-btn-soft {
     background: #e2e8f0;
     color: #0f172a;
     padding: 5px 9px;
     font-size: 12px;
     border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
   }
   .fm-card {
     background: #ffffff;
@@ -247,16 +229,8 @@ const STYLES = `
     margin-top: 18px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   }
-  .fm-section-title {
-    margin: 0 0 12px;
-    font-size: 18px;
-    font-weight: 700;
-  }
-  .fm-days-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .fm-section-title { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+  .fm-days-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .fm-day-pill {
     border-radius: 999px;
     padding: 8px 13px;
@@ -325,9 +299,7 @@ const STYLES = `
     gap: 18px;
     margin-top: 18px;
   }
-  @media (max-width: 860px) {
-    .fm-split { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .fm-split { grid-template-columns: 1fr; } }
   .fm-form {
     display: grid;
     gap: 10px;
@@ -349,18 +321,8 @@ const STYLES = `
     margin-bottom: 10px;
     background: #fff;
   }
-  .fm-macros {
-    font-size: 12px;
-    color: #475569;
-    margin-top: 3px;
-  }
-  .fm-shop-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 8px;
-  }
+  .fm-macros { font-size: 12px; color: #475569; margin-top: 3px; }
+  .fm-shop-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .fm-shop-item {
     display: flex;
     align-items: center;
@@ -371,10 +333,7 @@ const STYLES = `
     border: 1px solid #e2e8f0;
     font-size: 13px;
   }
-  .fm-checked {
-    text-decoration: line-through;
-    color: #94a3b8;
-  }
+  .fm-checked { text-decoration: line-through; color: #94a3b8; }
 `;
 
 function readStorage(key, fallback) {
@@ -672,9 +631,7 @@ export default function FitMenuApp() {
         <header className="fm-hero">
           <div>
             <h1>FitMenu & Compra</h1>
-            <p>
-              Desayuno, comida, merienda y cena · Selector manual · Pasos · localStorage
-            </p>
+            <p>Desayuno, comida, merienda y cena · Selector manual · Pasos · localStorage</p>
           </div>
           <div className="fm-actions">
             <button className="fm-btn" onClick={handleRegenerateWeek}>
@@ -710,7 +667,10 @@ export default function FitMenuApp() {
                     })
                   }
                 >
-                  {day} · {active ? `Entreno (~${goalProfile.trainingKcal} kcal)` : `Descanso (~${goalProfile.restKcal} kcal)`}
+                  {day} ·{" "}
+                  {active
+                    ? `Entreno (~${goalProfile.trainingKcal} kcal)`
+                    : `Descanso (~${goalProfile.restKcal} kcal)`}
                 </button>
               );
             })}
@@ -739,7 +699,14 @@ export default function FitMenuApp() {
                     const selectedRecipe = recipeMap[slot[meal]];
                     return (
                       <div key={meal} className={`fm-meal-box fm-meal-${meal}`}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            marginBottom: 4,
+                          }}
+                        >
                           <span style={{ fontSize: 12, fontWeight: 700 }}>{MEAL_LABELS[meal]}</span>
                           {options.length > 1 && (
                             <button
@@ -839,7 +806,95 @@ export default function FitMenuApp() {
               const isOpen = openRecipeId === recipe.id;
               return (
                 <div key={recipe.id} className="fm-recipe-card">
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      flexWrap: "wrap",
+                    }}
+                  >
                     <div>
                       <strong>{recipe.name}</strong>{" "}
-                      <span className="
+                      <span className="fm-badge fm-badge-rest">
+                        {MEAL_LABELS[recipe.mealType] || recipe.mealType}
+                      </span>
+                      <div className="fm-macros">
+                        {recipe.kcal} kcal · {recipe.protein}g P · {recipe.carbs}g HC · {recipe.fat}g G
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      <button
+                        className="fm-btn-soft"
+                        onClick={() => setOpenRecipeId(isOpen ? null : recipe.id)}
+                      >
+                        {isOpen ? "Ocultar pasos" : "Pasos"}
+                      </button>
+                      <button className="fm-btn-soft" onClick={() => handleExportRecipeMd(recipe)}>
+                        Exportar (.md)
+                      </button>
+                      <button className="fm-btn-soft" onClick={() => handleExportRecipeJson(recipe)}>
+                        JSON
+                      </button>
+                    </div>
+                  </div>
+
+                  {isOpen && (
+                    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #e2e8f0" }}>
+                      <div style={{ fontSize: 12, color: "#475569", marginBottom: 6 }}>
+                        Ingredientes: {(recipe.ingredients || []).join(", ") || "—"}
+                      </div>
+                      <textarea
+                        className="fm-textarea"
+                        rows={4}
+                        value={recipe.steps || ""}
+                        onChange={(e) => handleUpdateRecipeSteps(recipe.id, e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+
+          <section className="fm-card" style={{ marginTop: 0 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 12,
+              }}
+            >
+              <h2 className="fm-section-title" style={{ margin: 0 }}>
+                Lista de la compra
+              </h2>
+              <button type="button" className="fm-btn-soft" onClick={handleCopyShopping}>
+                {copiedMsg || "Copiar lista"}
+              </button>
+            </div>
+            <ul className="fm-shop-list">
+              {shoppingList.map(([item, count]) => {
+                const checked = Boolean(checkedItems[item]);
+                return (
+                  <li key={item} className="fm-shop-item">
+                    <label className={checked ? "fm-checked" : ""} style={{ cursor: "pointer" }}>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setCheckedItems((prev) => ({ ...prev, [item]: !prev[item] }))
+                        }
+                      />{" "}
+                      {item} {count > 1 ? `(x${count})` : ""}
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
